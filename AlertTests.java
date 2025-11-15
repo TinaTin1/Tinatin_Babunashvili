@@ -39,13 +39,13 @@ public class AlertTests {
 
 
         Alert alert = wait.until(ExpectedConditions.alertIsPresent());
-        String name = "John Doe";
+        String name = "Tinatin Babunashvili";
         alert.sendKeys(name);
         alert.accept();
 
 
         WebElement result = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("demo1")));
-        Assert.assertTrue(result.getText().contains(name), "Текст в alert не совпадает с ожидаемым!");
+        Assert.assertTrue(result.getText().contains(name), "The text in the alert does not match the expected value ");
     }
 
     @AfterClass

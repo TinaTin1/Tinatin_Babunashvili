@@ -31,10 +31,10 @@ public class FormTests {
     public void fillForm() {
         driver.get("https://demoqa.com/automation-practice-form");
 
-        driver.findElement(By.id("firstName")).sendKeys("John");
-        driver.findElement(By.id("lastName")).sendKeys("Doe");
-        driver.findElement(By.id("userEmail")).sendKeys("john.doe@example.com");
-        driver.findElement(By.id("userNumber")).sendKeys("1234567890");
+        driver.findElement(By.id("firstName")).sendKeys("Tinatin");
+        driver.findElement(By.id("lastName")).sendKeys("Babunashvili");
+        driver.findElement(By.id("userEmail")).sendKeys("2100199@ibsu.edu.ge");
+        driver.findElement(By.id("userNumber")).sendKeys("123456789");
 
         WebElement maleRadio = driver.findElement(By.cssSelector("label[for='gender-radio-1']"));
         js.executeScript("arguments[0].scrollIntoView(true);", maleRadio);
@@ -43,9 +43,9 @@ public class FormTests {
         WebElement dob = driver.findElement(By.id("dateOfBirthInput"));
         js.executeScript("arguments[0].click();", dob);
         WebElement month = driver.findElement(By.cssSelector(".react-datepicker__month-select"));
-        new Select(month).selectByVisibleText("May");
+        new Select(month).selectByVisibleText("July");
         WebElement year = driver.findElement(By.cssSelector(".react-datepicker__year-select"));
-        new Select(year).selectByVisibleText("1990");
+        new Select(year).selectByVisibleText("2003");
         driver.findElement(By.cssSelector(".react-datepicker__day--010")).click();
 
         WebElement subjects = driver.findElement(By.id("subjectsInput"));
@@ -56,13 +56,13 @@ public class FormTests {
         js.executeScript("arguments[0].scrollIntoView(true);", sports);
         sports.click();
 
-        driver.findElement(By.id("currentAddress")).sendKeys("123 Main St");
+        driver.findElement(By.id("currentAddress")).sendKeys("Main St");
 
         WebElement state = driver.findElement(By.id("react-select-3-input"));
-        state.sendKeys("NCR");
+        state.sendKeys("Georgia");
         state.sendKeys("\n");
         WebElement city = driver.findElement(By.id("react-select-4-input"));
-        city.sendKeys("Delhi");
+        city.sendKeys("Tbilisi");
         city.sendKeys("\n");
 
         WebElement submit = driver.findElement(By.id("submit"));
@@ -71,14 +71,14 @@ public class FormTests {
 
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("example-modal-sizes-title-lg")));
         String modalText = driver.findElement(By.className("table-responsive")).getText();
-        Assert.assertTrue(modalText.contains("John"));
-        Assert.assertTrue(modalText.contains("Doe"));
-        Assert.assertTrue(modalText.contains("john.doe@example.com"));
-        Assert.assertTrue(modalText.contains("1234567890"));
-        Assert.assertTrue(modalText.contains("Male"));
-        Assert.assertTrue(modalText.contains("123 Main St"));
-        Assert.assertTrue(modalText.contains("NCR"));
-        Assert.assertTrue(modalText.contains("Delhi"));
+        Assert.assertTrue(modalText.contains("Tinatin"));
+        Assert.assertTrue(modalText.contains("Babunashvili"));
+        Assert.assertTrue(modalText.contains("2100199@ibsu.edu.ge"));
+        Assert.assertTrue(modalText.contains("123456789"));
+        Assert.assertTrue(modalText.contains("Female"));
+        Assert.assertTrue(modalText.contains("Main St"));
+        Assert.assertTrue(modalText.contains("Georgia"));
+        Assert.assertTrue(modalText.contains("Tbilisi"));
     }
 
     @AfterClass
