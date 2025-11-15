@@ -31,21 +31,19 @@ public class AlertTests {
     public void alertWithTextboxTest() {
         driver.get("https://demo.automationtesting.in/Alerts.html");
 
-        // Ждем, пока вкладка "Alert with Textbox" станет кликабельной
         WebElement alertTab = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("a[href='#Textbox']")));
         alertTab.click();
 
-        // Ждем, пока кнопка "click the button to demonstrate the prompt box" станет кликабельной
         WebElement promptButton = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("button[onclick='promptbox()']")));
         promptButton.click();
 
-        // Работа с alert
+
         Alert alert = wait.until(ExpectedConditions.alertIsPresent());
-        String name = "John Doe";  // Здесь можно поставить свое имя и фамилию
+        String name = "John Doe";
         alert.sendKeys(name);
         alert.accept();
 
-        // Проверка результата
+
         WebElement result = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("demo1")));
         Assert.assertTrue(result.getText().contains(name), "Текст в alert не совпадает с ожидаемым!");
     }
